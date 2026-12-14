@@ -1,0 +1,9 @@
+/latex_scr/*.aux
+/latex_scr/*.fdb_latexmk
+/latex_scr/*.fls
+/latex_scr/*.log
+/latex_scr/*.out
+/latex_scr/*.synctex.gz
+/latex_scr/*.xdv
+/latex_scr/*.toc
+/latex_scr/*.lot

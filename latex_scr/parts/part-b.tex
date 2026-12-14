@@ -1,0 +1,75 @@
+\section{Cấu hình tự động}
+
+\subsection{Inventory và cấu hình sinh ra}
+
+\texttt{scripts/inventory.yaml} khai báo ba router của nhóm \groupcode.
+Trường \texttt{host} là IPv4 dùng để kết nối SSH qua mạng \texttt{mgmt}.
+Trường \texttt{hostname} đặt tên router trong đầu ra triển khai, còn
+\texttt{loopback} cung cấp địa chỉ loopback và OSPF router ID. Mỗi mục
+\texttt{lan} và \texttt{links} lưu cả subnet CIDR và địa chỉ IPv4 của
+router trên subnet đó. Hai router cùng nối một link dùng cùng tên link
+và subnet, với hai địa chỉ riêng.
+
+\texttt{scripts/templates/ospf.j2} sinh khối \texttt{interface lo} với
+địa chỉ \texttt{/32}, rồi tạo tiến trình \texttt{router ospf}. Mẫu dùng
+địa chỉ loopback làm router ID, sau đó sinh một lệnh \texttt{network}
+cho loopback, một cho LAN và một cho mỗi link. Các lệnh này chọn interface
+theo địa chỉ cục bộ và đưa các mạng tương ứng vào OSPF area 0. Compose đã
+cấp địa chỉ cho interface LAN và link. Mạng \texttt{mgmt} chỉ cung cấp
+kết nối SSH và nằm ngoài các câu lệnh OSPF.
+
+\subsection{Luồng thực thi của deploy.py}
+
+\begin{enumerate}
+  \item Script tìm inventory và thư mục template dựa trên vị trí của
+    \texttt{deploy.py}. Jinja2 dùng \texttt{StrictUndefined} để báo lỗi
+    khi thiếu trường được tham chiếu. Script sinh xong cấu hình của cả
+    ba router trước khi kết nối.
+  \item Với \texttt{--dry-run}, script in các lệnh FRRouting dưới dòng
+    chú thích chứa hostname và địa chỉ quản trị. Nhánh này kết thúc
+    trước bước đọc mật khẩu và mở phiên SSH.
+  \item Khi áp dụng, script dùng \texttt{devices.py} để tạo tham số
+    kết nối Netmiko và lấy mật khẩu từ \texttt{NET\_PASS}. Mỗi phiên SSH
+    gọi \texttt{send\_config\_set} để gửi các lệnh theo thứ tự vào FRRouting
+    và tự đóng sau khi nhận phản hồi.
+  \item Script duyệt phản hồi theo từng dòng. Khi gặp dòng bắt đầu bằng
+    \texttt{\%}, script in \texttt{[FAIL]}, hostname và nội dung lỗi,
+    rồi trả mã thoát 1. Lỗi kết nối cũng trả mã 1. Script trả mã 0 sau
+    khi hoàn tất cả ba router. Các lệnh được FRR chấp nhận có hiệu lực
+    ngay trong cấu hình đang chạy. Bước lưu cấu hình thuộc quy trình
+    kiểm tra của Phần C.
+\end{enumerate}
+
+Script tương thích \texttt{b1\_config.py} gọi cùng hàm \texttt{main()}.
+Hai lần triển khai thực tế đều hoàn tất. Bản sao lưu của cấu hình đang
+chạy được lấy trước mỗi lần. So sánh \texttt{show running-config} cho thấy
+cấu hình của cả ba router giống nhau sau lần thứ hai, và mã băm của các
+tệp \texttt{/etc/frr/frr.conf} giữ nguyên sau hai lần. Ca kiểm thử với
+phản hồi FRR mô phỏng xác nhận script in dòng lỗi và trả mã 1.
+Sau khi OSPF hội tụ, mỗi router có hai láng giềng ở trạng thái
+\texttt{Full} và đủ bốn tuyến đến LAN và loopback của hai router còn lại.
+
+\clearpage
+\subsection{Bằng chứng triển khai}
+
+\evidence[\scriptsize]{python deploy.py --dry-run}{deploy-dry-run.txt}
+
+\clearpage
+\evidence[\scriptsize]{python deploy.py (lần 1)}{deploy-output.txt}
+
+\noindent
+Hai lần chạy cho đầu ra giống hệt nhau. Nhật ký lần hai nằm trong
+\path{evidence/deploy-repeat.txt}.
+
+\clearpage
+\subsubsection*{\normalfont\ttfamily show running-config}
+\noindent
+\begin{minipage}[t]{0.32\textwidth}
+  \evidence[\scriptsize]{R1-4924}{r1-running-config.txt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+  \evidence[\scriptsize]{R2-4924}{r2-running-config.txt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}
+  \evidence[\scriptsize]{R3-4924}{r3-running-config.txt}
+\end{minipage}

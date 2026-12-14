@@ -1,0 +1,8 @@
+NAME                 IMAGE               COMMAND                  SERVICE   CREATED              STATUS              PORTS
+da3-4924-h1-1        alpine:3.20         "sh -ec 'ip route re…"   h1        About a minute ago   Up About a minute   
+da3-4924-h2-1        alpine:3.20         "sh -ec 'ip route re…"   h2        About a minute ago   Up About a minute   
+da3-4924-netauto-1   netauto-host:1.0    "sleep infinity"         netauto   About a minute ago   Up About a minute   
+da3-4924-r1-1        da3-4924-r1         "sh -ec 'ip -4 route…"   r1        About a minute ago   Up About a minute   127.0.0.1:2201->22/tcp
+da3-4924-r2-1        da3-4924-r2         "sh -ec 'ip -4 route…"   r2        About a minute ago   Up About a minute   127.0.0.1:2202->22/tcp
+da3-4924-r3-1        da3-4924-r3         "sh -ec 'ip -4 route…"   r3        About a minute ago   Up About a minute   127.0.0.1:2203->22/tcp
+da3-4924-srv3-1      nginx:1.27-alpine   "/bin/sh -ec 'ip rou…"   srv3      About a minute ago   Up About a minute   80/tcp

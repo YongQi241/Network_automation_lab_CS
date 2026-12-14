@@ -1,0 +1,72 @@
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setmonofont{Latin Modern Mono}
+\usepackage[main=vietnamese,provide=*]{babel}
+\usepackage[margin=24mm]{geometry}
+\usepackage{booktabs,tabularx}
+\usepackage{fancyvrb}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\groupcode}{4924}
+\newcommand{\groupx}{49}
+\newcommand{\groupy}{24}
+\newcommand{\memberonename}{\dotfill}
+\newcommand{\memberoneid}{\dotfill}
+\newcommand{\membertwoname}{\dotfill}
+\newcommand{\membertwoid}{\dotfill}
+\newcommand{\memberthreename}{\dotfill}
+\newcommand{\memberthreeid}{\dotfill}
+
+\renewcommand{\thesection}{\Alph{section}}
+\newcommand{\evidence}[3][\footnotesize]{%
+  \subsubsection*{\normalfont\ttfamily\detokenize{#2}}%
+  \IfFileExists{evidence/#3}{%
+    \VerbatimInput[fontsize=#1]{evidence/#3}%
+  }{%
+    \emph{Chưa có đầu ra thực tế cho lệnh này.}\par
+  }%
+}
+
+\begin{document}
+\begin{titlepage}
+  \vspace*{3cm}
+  \centering
+  {\large \textbf{TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN}}\\[0.25em]
+  {\large \textbf{KHOA CÔNG NGHỆ THÔNG TIN}}\\[1.2cm]
+  \rule{0.8\textwidth}{0.8pt}\\[0.4cm]
+  {\Huge\bfseries BÁO CÁO ĐỒ ÁN}\\[0.4cm]
+  {\LARGE\bfseries INTERNET ROUTING}\\[0.25cm]
+  {\Large Học phần CSC11004}\\[0.4cm]
+  \rule{0.8\textwidth}{0.8pt}\\[1.4cm]
+
+  \vfill
+  \begin{tabular}{cll}
+    \toprule
+    \textbf{STT} & \textbf{Họ và tên} & \textbf{MSSV} \\
+    \midrule
+    1 & Trần Thiên Phú & 24127490 \\
+    2 & Đỗ Vĩnh Kỳ & 24127434 \\
+    \bottomrule
+  \end{tabular}
+
+  \vfill
+  {\large TP. Hồ Chí Minh, tháng 11 năm 2026}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\input{parts/part-a}
+\clearpage
+\input{parts/part-b}
+\input{parts/part-c}
+\input{parts/part-d}
+
+\end{document}

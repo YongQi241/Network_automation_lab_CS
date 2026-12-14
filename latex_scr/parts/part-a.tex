@@ -1,0 +1,80 @@
+\section{Dựng mô hình bằng container}
+
+\subsection{Sơ đồ kết nối và địa chỉ}
+
+Project Compose \texttt{da3-\groupcode} có bảy container và bảy mạng bridge.
+Ba router FRRouting tạo thành tam giác qua \texttt{l12}, \texttt{l13} và
+\texttt{l23}. Mỗi router nối với một máy trạm trên LAN riêng. Máy điều
+khiển \texttt{netauto} kết nối SSH với ba router qua \texttt{mgmt}.
+
+\smallskip
+\noindent
+\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+  \toprule
+  Mạng & Subnet & Gateway bridge & Địa chỉ container \\
+  \midrule
+  \texttt{mgmt} & \texttt{172.20.24.0/24} & \texttt{172.20.24.254} &
+    netauto \texttt{172.20.24.10}, R1 \texttt{172.20.24.11},
+    R2 \texttt{172.20.24.12}, R3 \texttt{172.20.24.13} \\
+  \texttt{l12} & \texttt{10.49.24.0/29} & \texttt{10.49.24.6} &
+    R1 \texttt{10.49.24.1}, R2 \texttt{10.49.24.2} \\
+  \texttt{l13} & \texttt{10.49.24.8/29} & \texttt{10.49.24.14} &
+    R1 \texttt{10.49.24.9}, R3 \texttt{10.49.24.10} \\
+  \texttt{l23} & \texttt{10.49.24.16/29} & \texttt{10.49.24.22} &
+    R2 \texttt{10.49.24.17}, R3 \texttt{10.49.24.18} \\
+  \texttt{lan1} & \texttt{10.149.124.0/26} & \texttt{10.149.124.62} &
+    R1 \texttt{10.149.124.1}, h1 \texttt{10.149.124.10} \\
+  \texttt{lan2} & \texttt{10.149.124.64/26} & \texttt{10.149.124.126} &
+    R2 \texttt{10.149.124.65}, h2 \texttt{10.149.124.74} \\
+  \texttt{lan3} & \texttt{10.149.124.128/26} & \texttt{10.149.124.190} &
+    R3 \texttt{10.149.124.129}, srv3 \texttt{10.149.124.138} \\
+  \bottomrule
+\end{tabularx}
+
+\medskip
+\noindent
+Các địa chỉ loopback dành cho Phần B được tính theo \(10.(100+X).Y.i/32\),
+với \(i\) là số thứ tự router.
+
+\smallskip
+\noindent
+\begin{tabular}{@{}ll@{}}
+  \toprule
+  Hostname & Loopback dự kiến \\
+  \midrule
+  \texttt{R1-\groupcode} & \texttt{10.149.24.1/32} \\
+  \texttt{R2-\groupcode} & \texttt{10.149.24.2/32} \\
+  \texttt{R3-\groupcode} & \texttt{10.149.24.3/32} \\
+  \bottomrule
+\end{tabular}
+
+\subsection{Khởi động và định tuyến}
+
+\begin{itemize}
+  \item Compose đặt hostname và IPv4 tĩnh cho từng router. FRRouting
+    chạy với các quyền \texttt{NET\_ADMIN}, \texttt{NET\_RAW} và
+    \texttt{SYS\_ADMIN}. Tham số \texttt{net.ipv4.ip\_forward=1} bật
+    chuyển tiếp gói tin IPv4 trong router.
+  \item Khi khởi động, router xóa tuyến IPv4 mặc định do Docker cấp rồi
+    chạy \texttt{/start.sh}. Vì vậy, mạng đích ngoài các subnet kết nối
+    trực tiếp phải có tuyến được học hoặc cấu hình trên router.
+  \item Các máy trạm có quyền \texttt{NET\_ADMIN}. Lệnh
+    \texttt{ip route replace default via} đặt tuyến mặc định của
+    \texttt{h1}, \texttt{h2} và \texttt{srv3} lần lượt qua
+    \texttt{10.149.124.1}, \texttt{10.149.124.65} và
+    \texttt{10.149.124.129}.
+  \item Ba link và ba LAN dùng chế độ bridge \texttt{nat-unprotected}.
+    Chế độ này bỏ bộ lọc cổng chưa công bố của Docker trên các mạng dữ
+    liệu.\footnote{Docker Docs, \href{https://docs.docker.com/engine/network/port-publishing/}{Port publishing and mapping}.}
+  \item \texttt{srv3} gắn \texttt{web/index.html} ở chế độ chỉ đọc và
+    phục vụ trang có dòng \textbf{Nhóm \groupcode}. Mật khẩu SSH được cấp
+    lúc chạy qua biến môi trường \texttt{NET\_PASS}.
+\end{itemize}
+
+\clearpage
+\subsection{Bằng chứng chạy mô hình}
+
+\evidence[\tiny]{docker compose ps}{compose-ps.txt}
+\evidence{docker network ls --filter label=com.docker.compose.project=da3-4924}{network-ls.txt}
+\evidence{docker compose exec h1 ip route}{h1-ip-route.txt}
+\evidence{docker compose exec r1 ip route}{r1-ip-route.txt}

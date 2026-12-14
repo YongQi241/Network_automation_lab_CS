@@ -1,0 +1,2 @@
+default via 10.149.124.1 dev eth0 
+10.149.124.0/26 dev eth0 scope link  src 10.149.124.10 

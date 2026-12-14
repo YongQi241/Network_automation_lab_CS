@@ -1,70 +1,145 @@
-# Network automation lab: two FRRouting routers and one automation host
-name: netauto
+name: da3-4924
+
+x-router: &router
+  build: ./router
+  cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN]
+  sysctls:
+    net.ipv4.ip_forward: 1
+  environment:
+    NET_PASS: ${NET_PASS:-}
+  command: ["sh", "-ec", "ip -4 route flush exact 0.0.0.0/0; exec /start.sh"]
+
+x-workstation: &workstation
+  image: alpine:3.20
+  cap_add: [NET_ADMIN]
+
+x-data-bridge: &data-bridge
+  driver: bridge
+  driver_opts:
+    com.docker.network.bridge.gateway_mode_ipv4: nat-unprotected
 
 services:
   r1:
-    build: ./router
-    image: netauto-router:1.0
-    hostname: r1
-    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN]   # needed by FRR
-    sysctls:
-      net.ipv4.ip_forward: 1
-    environment:
-      NET_PASS: ${NET_PASS:-}   # set on the laptop before "docker compose up"
-    ports:
-      - "127.0.0.1:2201:22"     # ssh from the laptop: port 2201 -> r1
+    <<: *router
+    hostname: R1-4924
+    ports: ["127.0.0.1:2201:22"]
     networks:
       mgmt:
-        ipv4_address: 172.30.10.11
-      link12:
-        ipv4_address: 10.0.12.1
+        ipv4_address: 172.20.24.11
+      l12:
+        ipv4_address: 10.49.24.1
+      l13:
+        ipv4_address: 10.49.24.9
+      lan1:
+        ipv4_address: 10.149.124.1
 
   r2:
-    build: ./router
-    image: netauto-router:1.0
-    hostname: r2
-    cap_add: [NET_ADMIN, NET_RAW, SYS_ADMIN]   # needed by FRR
-    sysctls:
-      net.ipv4.ip_forward: 1
-    environment:
-      NET_PASS: ${NET_PASS:-}   # set on the laptop before "docker compose up"
-    ports:
-      - "127.0.0.1:2202:22"     # ssh from the laptop: port 2202 -> r2
+    <<: *router
+    hostname: R2-4924
+    ports: ["127.0.0.1:2202:22"]
     networks:
       mgmt:
-        ipv4_address: 172.30.10.12
-      link12:
-        ipv4_address: 10.0.12.2
+        ipv4_address: 172.20.24.12
+      l12:
+        ipv4_address: 10.49.24.2
+      l23:
+        ipv4_address: 10.49.24.17
+      lan2:
+        ipv4_address: 10.149.124.65
 
-  nc1:
-    build: ./netconf
-    image: netauto-netconf:1.0
-    hostname: nc1
-    environment:
-      NET_PASS: ${NET_PASS:-}   # set on the laptop before "docker compose up"
+  r3:
+    <<: *router
+    hostname: R3-4924
+    ports: ["127.0.0.1:2203:22"]
     networks:
       mgmt:
-        ipv4_address: 172.30.10.20
+        ipv4_address: 172.20.24.13
+      l13:
+        ipv4_address: 10.49.24.10
+      l23:
+        ipv4_address: 10.49.24.18
+      lan3:
+        ipv4_address: 10.149.124.129
+
+  h1:
+    <<: *workstation
+    command: ["sh", "-ec", "ip route replace default via 10.149.124.1; exec tail -f /dev/null"]
+    networks:
+      lan1:
+        ipv4_address: 10.149.124.10
+
+  h2:
+    <<: *workstation
+    command: ["sh", "-ec", "ip route replace default via 10.149.124.65; exec tail -f /dev/null"]
+    networks:
+      lan2:
+        ipv4_address: 10.149.124.74
+
+  srv3:
+    image: nginx:1.27-alpine
+    cap_add: [NET_ADMIN]
+    entrypoint:
+      - /bin/sh
+      - -ec
+      - ip route replace default via 10.149.124.129; exec /docker-entrypoint.sh nginx -g 'daemon off;'
+    volumes:
+      - ./web/index.html:/usr/share/nginx/html/index.html:ro
+    networks:
+      lan3:
+        ipv4_address: 10.149.124.138
 
   netauto:
     build: ./netauto
     image: netauto-host:1.0
     hostname: netauto
     environment:
-      NET_PASS: ${NET_PASS:-}   # set on the laptop before "docker compose up"
+      NET_PASS: ${NET_PASS:-}
     volumes:
-      - ./scripts:/lab          # scripts on the laptop appear in /lab
+      - ./scripts:/lab
     networks:
       mgmt:
-        ipv4_address: 172.30.10.10
+        ipv4_address: 172.20.24.10
 
 networks:
-  mgmt:                         # management network: netauto <-> routers
+  mgmt:
+    driver: bridge
     ipam:
       config:
-        - subnet: 172.30.10.0/24
-  link12:                       # link between r1 and r2 (OSPF runs here)
+        - subnet: 172.20.24.0/24
+          gateway: 172.20.24.254
+  l12:
+    <<: *data-bridge
     ipam:
       config:
-        - subnet: 10.0.12.0/24
-          gateway: 10.0.12.254
+        - subnet: 10.49.24.0/29
+          gateway: 10.49.24.6
+  l13:
+    <<: *data-bridge
+    ipam:
+      config:
+        - subnet: 10.49.24.8/29
+          gateway: 10.49.24.14
+  l23:
+    <<: *data-bridge
+    ipam:
+      config:
+        - subnet: 10.49.24.16/29
+          gateway: 10.49.24.22
+  lan1:
+    <<: *data-bridge
+    ipam:
+      config:
+        - subnet: 10.149.124.0/26
+          gateway: 10.149.124.62
+  lan2:
+    <<: *data-bridge
+    ipam:
+      config:
+        - subnet: 10.149.124.64/26
+          gateway: 10.149.124.126
+  lan3:
+    <<: *data-bridge
+    ipam:
+      config:
+        - subnet: 10.149.124.128/26
+          gateway: 10.149.124.190

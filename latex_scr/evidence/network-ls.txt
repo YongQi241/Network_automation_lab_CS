@@ -1,0 +1,8 @@
+NETWORK ID     NAME            DRIVER    SCOPE
+5ab0b1e780c3   da3-4924_l12    bridge    local
+65be1c11c544   da3-4924_l13    bridge    local
+ac407a98ebf2   da3-4924_l23    bridge    local
+14290b99766a   da3-4924_lan1   bridge    local
+edece350eac6   da3-4924_lan2   bridge    local
+89573274fc26   da3-4924_lan3   bridge    local
+3690acb7a73d   da3-4924_mgmt   bridge    local

@@ -4,7 +4,8 @@ exit
 router ospf
  ospf router-id {{ loopback }}
  network {{ loopback }}/32 area 0
-{% for net in ospf_networks %}
- network {{ net }} area 0
+ network {{ lan.network }} area 0
+{% for link in links.values() %}
+ network {{ link.network }} area 0
 {% endfor %}
 exit
