@@ -1,0 +1,8 @@
+PING 10.149.124.74 (10.149.124.74): 56 data bytes
+64 bytes from 10.149.124.74: seq=0 ttl=62 time=4.844 ms
+64 bytes from 10.149.124.74: seq=1 ttl=62 time=0.256 ms
+64 bytes from 10.149.124.74: seq=2 ttl=62 time=0.279 ms
+
+--- 10.149.124.74 ping statistics ---
+3 packets transmitted, 3 packets received, 0% packet loss
+round-trip min/avg/max = 0.256/1.793/4.844 ms

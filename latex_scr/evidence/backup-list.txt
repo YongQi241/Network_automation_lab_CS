@@ -1,0 +1,7 @@
+total 24K
+-rw-r--r-- 1 root root 409 Dec 16 15:52 R1-4924-20261216-085229-973289.cfg
+-rw-r--r-- 1 root root 411 Dec 16 15:52 R2-4924-20261216-085229-973289.cfg
+-rw-r--r-- 1 root root 412 Dec 16 15:52 R3-4924-20261216-085229-973289.cfg
+-rw-r--r-- 1 root root 192 Dec 16 15:41 r1-20261216-084129.cfg
+-rw-r--r-- 1 root root 192 Dec 16 15:41 r2-20261216-084129.cfg
+-rw-r--r-- 1 root root 192 Dec 16 15:41 r3-20261216-084129.cfg

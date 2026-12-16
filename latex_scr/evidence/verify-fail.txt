@@ -1,0 +1,173 @@
+Attempt 1/9
+[PASS] r1 hostname R1-4924, expected R1-4924
+[PASS] r1 expected Full ['10.149.24.2', '10.149.24.3'], observed [('10.149.24.2', 'Full/DR'), ('10.149.24.3', 'Full/DR')]
+[PASS] r1 OSPF r2 loopback 10.149.24.2/32
+[PASS] r1 OSPF r2 LAN 10.149.124.64/26
+[PASS] r1 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r1 OSPF r3 LAN 10.149.124.192/26
+[PASS] r2 hostname R2-4924, expected R2-4924
+[PASS] r2 expected Full ['10.149.24.1', '10.149.24.3'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.3', 'Full/DR')]
+[PASS] r2 OSPF r1 loopback 10.149.24.1/32
+[PASS] r2 OSPF r1 LAN 10.149.124.0/26
+[PASS] r2 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r2 OSPF r3 LAN 10.149.124.192/26
+[PASS] r3 hostname R3-4924, expected R3-4924
+[PASS] r3 expected Full ['10.149.24.1', '10.149.24.2'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.2', 'Full/Backup')]
+[PASS] r3 OSPF r1 loopback 10.149.24.1/32
+[PASS] r3 OSPF r1 LAN 10.149.124.0/26
+[PASS] r3 OSPF r2 loopback 10.149.24.2/32
+[PASS] r3 OSPF r2 LAN 10.149.124.64/26
+Attempt 2/9
+[PASS] r1 hostname R1-4924, expected R1-4924
+[PASS] r1 expected Full ['10.149.24.2', '10.149.24.3'], observed [('10.149.24.2', 'Full/DR'), ('10.149.24.3', 'Full/DR')]
+[PASS] r1 OSPF r2 loopback 10.149.24.2/32
+[PASS] r1 OSPF r2 LAN 10.149.124.64/26
+[PASS] r1 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r1 OSPF r3 LAN 10.149.124.192/26
+[PASS] r2 hostname R2-4924, expected R2-4924
+[PASS] r2 expected Full ['10.149.24.1', '10.149.24.3'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.3', 'Full/DR')]
+[PASS] r2 OSPF r1 loopback 10.149.24.1/32
+[PASS] r2 OSPF r1 LAN 10.149.124.0/26
+[PASS] r2 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r2 OSPF r3 LAN 10.149.124.192/26
+[PASS] r3 hostname R3-4924, expected R3-4924
+[PASS] r3 expected Full ['10.149.24.1', '10.149.24.2'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.2', 'Full/Backup')]
+[PASS] r3 OSPF r1 loopback 10.149.24.1/32
+[PASS] r3 OSPF r1 LAN 10.149.124.0/26
+[PASS] r3 OSPF r2 loopback 10.149.24.2/32
+[PASS] r3 OSPF r2 LAN 10.149.124.64/26
+Attempt 3/9
+[PASS] r1 hostname R1-4924, expected R1-4924
+[PASS] r1 expected Full ['10.149.24.2', '10.149.24.3'], observed [('10.149.24.2', 'Full/DR'), ('10.149.24.3', 'Full/DR')]
+[PASS] r1 OSPF r2 loopback 10.149.24.2/32
+[PASS] r1 OSPF r2 LAN 10.149.124.64/26
+[PASS] r1 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r1 OSPF r3 LAN 10.149.124.192/26
+[PASS] r2 hostname R2-4924, expected R2-4924
+[PASS] r2 expected Full ['10.149.24.1', '10.149.24.3'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.3', 'Full/DR')]
+[PASS] r2 OSPF r1 loopback 10.149.24.1/32
+[PASS] r2 OSPF r1 LAN 10.149.124.0/26
+[PASS] r2 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r2 OSPF r3 LAN 10.149.124.192/26
+[PASS] r3 hostname R3-4924, expected R3-4924
+[PASS] r3 expected Full ['10.149.24.1', '10.149.24.2'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.2', 'Full/Backup')]
+[PASS] r3 OSPF r1 loopback 10.149.24.1/32
+[PASS] r3 OSPF r1 LAN 10.149.124.0/26
+[PASS] r3 OSPF r2 loopback 10.149.24.2/32
+[PASS] r3 OSPF r2 LAN 10.149.124.64/26
+Attempt 4/9
+[PASS] r1 hostname R1-4924, expected R1-4924
+[PASS] r1 expected Full ['10.149.24.2', '10.149.24.3'], observed [('10.149.24.2', 'Full/DR'), ('10.149.24.3', 'Full/DR')]
+[PASS] r1 OSPF r2 loopback 10.149.24.2/32
+[PASS] r1 OSPF r2 LAN 10.149.124.64/26
+[PASS] r1 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r1 OSPF r3 LAN 10.149.124.192/26
+[PASS] r2 hostname R2-4924, expected R2-4924
+[PASS] r2 expected Full ['10.149.24.1', '10.149.24.3'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.3', 'Full/DR')]
+[PASS] r2 OSPF r1 loopback 10.149.24.1/32
+[PASS] r2 OSPF r1 LAN 10.149.124.0/26
+[PASS] r2 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r2 OSPF r3 LAN 10.149.124.192/26
+[PASS] r3 hostname R3-4924, expected R3-4924
+[PASS] r3 expected Full ['10.149.24.1', '10.149.24.2'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.2', 'Full/Backup')]
+[PASS] r3 OSPF r1 loopback 10.149.24.1/32
+[PASS] r3 OSPF r1 LAN 10.149.124.0/26
+[PASS] r3 OSPF r2 loopback 10.149.24.2/32
+[PASS] r3 OSPF r2 LAN 10.149.124.64/26
+Attempt 5/9
+[PASS] r1 hostname R1-4924, expected R1-4924
+[PASS] r1 expected Full ['10.149.24.2', '10.149.24.3'], observed [('10.149.24.2', 'Full/DR'), ('10.149.24.3', 'Full/DR')]
+[PASS] r1 OSPF r2 loopback 10.149.24.2/32
+[PASS] r1 OSPF r2 LAN 10.149.124.64/26
+[PASS] r1 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r1 OSPF r3 LAN 10.149.124.192/26
+[PASS] r2 hostname R2-4924, expected R2-4924
+[PASS] r2 expected Full ['10.149.24.1', '10.149.24.3'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.3', 'Full/DR')]
+[PASS] r2 OSPF r1 loopback 10.149.24.1/32
+[PASS] r2 OSPF r1 LAN 10.149.124.0/26
+[PASS] r2 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r2 OSPF r3 LAN 10.149.124.192/26
+[PASS] r3 hostname R3-4924, expected R3-4924
+[PASS] r3 expected Full ['10.149.24.1', '10.149.24.2'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.2', 'Full/Backup')]
+[PASS] r3 OSPF r1 loopback 10.149.24.1/32
+[PASS] r3 OSPF r1 LAN 10.149.124.0/26
+[PASS] r3 OSPF r2 loopback 10.149.24.2/32
+[PASS] r3 OSPF r2 LAN 10.149.124.64/26
+Attempt 6/9
+[PASS] r1 hostname R1-4924, expected R1-4924
+[PASS] r1 expected Full ['10.149.24.2', '10.149.24.3'], observed [('10.149.24.2', 'Full/DR'), ('10.149.24.3', 'Full/DR')]
+[PASS] r1 OSPF r2 loopback 10.149.24.2/32
+[PASS] r1 OSPF r2 LAN 10.149.124.64/26
+[PASS] r1 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r1 OSPF r3 LAN 10.149.124.192/26
+[PASS] r2 hostname R2-4924, expected R2-4924
+[PASS] r2 expected Full ['10.149.24.1', '10.149.24.3'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.3', 'Full/DR')]
+[PASS] r2 OSPF r1 loopback 10.149.24.1/32
+[PASS] r2 OSPF r1 LAN 10.149.124.0/26
+[PASS] r2 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r2 OSPF r3 LAN 10.149.124.192/26
+[PASS] r3 hostname R3-4924, expected R3-4924
+[PASS] r3 expected Full ['10.149.24.1', '10.149.24.2'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.2', 'Full/Backup')]
+[PASS] r3 OSPF r1 loopback 10.149.24.1/32
+[PASS] r3 OSPF r1 LAN 10.149.124.0/26
+[PASS] r3 OSPF r2 loopback 10.149.24.2/32
+[PASS] r3 OSPF r2 LAN 10.149.124.64/26
+Attempt 7/9
+[PASS] r1 hostname R1-4924, expected R1-4924
+[PASS] r1 expected Full ['10.149.24.2', '10.149.24.3'], observed [('10.149.24.2', 'Full/DR'), ('10.149.24.3', 'Full/DR')]
+[PASS] r1 OSPF r2 loopback 10.149.24.2/32
+[PASS] r1 OSPF r2 LAN 10.149.124.64/26
+[PASS] r1 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r1 OSPF r3 LAN 10.149.124.192/26
+[PASS] r2 hostname R2-4924, expected R2-4924
+[PASS] r2 expected Full ['10.149.24.1', '10.149.24.3'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.3', 'Full/DR')]
+[PASS] r2 OSPF r1 loopback 10.149.24.1/32
+[PASS] r2 OSPF r1 LAN 10.149.124.0/26
+[PASS] r2 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r2 OSPF r3 LAN 10.149.124.192/26
+[PASS] r3 hostname R3-4924, expected R3-4924
+[PASS] r3 expected Full ['10.149.24.1', '10.149.24.2'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.2', 'Full/Backup')]
+[PASS] r3 OSPF r1 loopback 10.149.24.1/32
+[PASS] r3 OSPF r1 LAN 10.149.124.0/26
+[PASS] r3 OSPF r2 loopback 10.149.24.2/32
+[PASS] r3 OSPF r2 LAN 10.149.124.64/26
+Attempt 8/9
+[PASS] r1 hostname R1-4924, expected R1-4924
+[PASS] r1 expected Full ['10.149.24.2', '10.149.24.3'], observed [('10.149.24.2', 'Full/DR'), ('10.149.24.3', 'Full/DR')]
+[PASS] r1 OSPF r2 loopback 10.149.24.2/32
+[PASS] r1 OSPF r2 LAN 10.149.124.64/26
+[PASS] r1 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r1 OSPF r3 LAN 10.149.124.192/26
+[PASS] r2 hostname R2-4924, expected R2-4924
+[PASS] r2 expected Full ['10.149.24.1', '10.149.24.3'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.3', 'Full/DR')]
+[PASS] r2 OSPF r1 loopback 10.149.24.1/32
+[PASS] r2 OSPF r1 LAN 10.149.124.0/26
+[PASS] r2 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r2 OSPF r3 LAN 10.149.124.192/26
+[PASS] r3 hostname R3-4924, expected R3-4924
+[PASS] r3 expected Full ['10.149.24.1', '10.149.24.2'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.2', 'Full/Backup')]
+[PASS] r3 OSPF r1 loopback 10.149.24.1/32
+[PASS] r3 OSPF r1 LAN 10.149.124.0/26
+[PASS] r3 OSPF r2 loopback 10.149.24.2/32
+[PASS] r3 OSPF r2 LAN 10.149.124.64/26
+Attempt 9/9
+[PASS] r1 hostname R1-4924, expected R1-4924
+[PASS] r1 expected Full ['10.149.24.2', '10.149.24.3'], observed [('10.149.24.2', 'Full/DR'), ('10.149.24.3', 'Full/DR')]
+[PASS] r1 OSPF r2 loopback 10.149.24.2/32
+[PASS] r1 OSPF r2 LAN 10.149.124.64/26
+[PASS] r1 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r1 OSPF r3 LAN 10.149.124.192/26
+[PASS] r2 hostname R2-4924, expected R2-4924
+[PASS] r2 expected Full ['10.149.24.1', '10.149.24.3'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.3', 'Full/DR')]
+[PASS] r2 OSPF r1 loopback 10.149.24.1/32
+[PASS] r2 OSPF r1 LAN 10.149.124.0/26
+[PASS] r2 OSPF r3 loopback 10.149.24.3/32
+[FAIL] r2 OSPF r3 LAN 10.149.124.192/26
+[PASS] r3 hostname R3-4924, expected R3-4924
+[PASS] r3 expected Full ['10.149.24.1', '10.149.24.2'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.2', 'Full/Backup')]
+[PASS] r3 OSPF r1 loopback 10.149.24.1/32
+[PASS] r3 OSPF r1 LAN 10.149.124.0/26
+[PASS] r3 OSPF r2 loopback 10.149.24.2/32
+[PASS] r3 OSPF r2 LAN 10.149.124.64/26
+RESULT: FAIL
+Exit code: 1

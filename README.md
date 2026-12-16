@@ -79,6 +79,122 @@ docker compose exec -T r2 vtysh -c 'show running-config'
 docker compose exec -T r3 vtysh -c 'show running-config'
 ```
 
+## Part C — Verify, save and test from H1
+
+## Check the running configuration
+
+Run this command in either shell.
+
+```sh
+docker compose exec -T netauto python -B verify.py
+```
+
+Each router must have the expected hostname, exactly the expected Full
+neighbor IDs, and selected OSPF routes to both remote loopbacks and both
+remote LANs. The script checks up to nine times with five seconds between
+attempts. Expect 18 passing checks in the final attempt and exit code 0.
+On failure, inspect the failing router before proceeding. The following
+example checks R1.
+
+```sh
+docker compose exec -T r1 vtysh -c 'show ip ospf neighbor'
+docker compose exec -T r1 vtysh -c 'show ip route ospf'
+```
+
+### Save and capture the successful run
+
+Choose one shell. Confirm that the backup list includes a timestamped
+`.cfg` for each hostname. The save command repeats verification and sends
+`write memory` only if every router passes. Look for three save confirmations
+and `RESULT: PASS`. A failed check leaves the running configuration in place.
+
+**Bash**
+
+```bash
+set -o pipefail
+out=latex_scr/evidence
+mkdir -p "$out"
+ls -lh scripts/backups/ | tee "$out/backup-list.txt"
+docker compose exec -T netauto python -B verify.py --save 2>&1 | tee "$out/verify-pass.txt"
+echo "Exit code: $?"
+```
+
+**PowerShell 7**
+
+```powershell
+$out = 'latex_scr/evidence'
+New-Item -ItemType Directory -Force $out | Out-Null
+Get-ChildItem scripts/backups/*.cfg | Select-Object Name,Length | Format-Table -AutoSize | Out-String -Width 160 | Tee-Object "$out/backup-list.txt"
+docker compose exec -T netauto python -B verify.py --save 2>&1 | Tee-Object "$out/verify-pass.txt"
+"Exit code: $LASTEXITCODE"
+```
+
+### Test a wrong LAN without changing the routers
+
+Use a temporary copy of the inventory. Change only R3's LAN from
+`10.149.124.128/26` to `10.149.124.192/26`. Do not deploy the copy.
+Keep the same terminal for the remaining steps.
+
+**Bash**
+
+```bash
+(
+  tmp=$(mktemp scripts/inventory-test-XXXXXX.yaml) || exit 1
+  trap 'rm -f "$tmp"' EXIT
+  sed 's|10\.149\.124\.128/26|10.149.124.192/26|' scripts/inventory.yaml > "$tmp"
+  grep -F '10.149.124.192/26' "$tmp" || exit 1
+  docker compose exec -T netauto python -B verify.py --inventory "${tmp##*/}" 2>&1 | tee "$out/verify-fail.txt"
+  rc=${PIPESTATUS[0]}
+  echo "Exit code: $rc" | tee -a "$out/verify-fail.txt"
+)
+```
+
+**PowerShell 7**
+
+```powershell
+$name = "inventory-test-$([guid]::NewGuid()).yaml"
+try {
+    $yaml = Get-Content scripts/inventory.yaml -Raw
+    if (!$yaml.Contains('10.149.124.128/26')) { throw 'Check the R3 LAN in inventory.yaml' }
+    $yaml.Replace('10.149.124.128/26','10.149.124.192/26') | Set-Content "scripts/$name" -Encoding utf8
+    docker compose exec -T netauto python -B verify.py --inventory $name 2>&1 | Tee-Object "$out/verify-fail.txt"
+    $rc = $LASTEXITCODE
+    "Exit code: $rc" | Tee-Object -FilePath "$out/verify-fail.txt" -Append
+} finally {
+    Remove-Item "scripts/$name" -ErrorAction SilentlyContinue
+}
+```
+
+Expect R1 and R2 to report the missing R3 LAN, followed by `RESULT: FAIL`
+and exit code 1. An SSH or file error does not count. Check the original
+inventory again in either shell and confirm `RESULT: PASS`.
+
+```sh
+docker compose exec -T netauto python -B verify.py
+```
+
+### Capture end-to-end results
+
+**Bash**
+
+```bash
+docker compose exec -T h1 ping -c 3 10.149.124.74 | tee "$out/ping-h2.txt"
+docker compose exec -T h1 wget -qO- http://10.149.124.138 | tee "$out/wget-srv3.txt"
+docker compose exec -T h1 traceroute -n 10.149.124.138 | tee "$out/traceroute-srv3.txt"
+```
+
+**PowerShell 7**
+
+```powershell
+docker compose exec -T h1 ping -c 3 10.149.124.74 | Tee-Object "$out/ping-h2.txt"
+docker compose exec -T h1 wget -qO- http://10.149.124.138 | Tee-Object "$out/wget-srv3.txt"
+docker compose exec -T h1 traceroute -n 10.149.124.138 | Tee-Object "$out/traceroute-srv3.txt"
+```
+
+Expect three replies, HTML containing “Nhóm 4924”, and the path H1 → R1
+→ R3 → SRV3 over L13. The LAN3 route costs 20 via L13 and 30 via R2.
+
+
 ## Build the report
 
 From `latex_scr/`, run `xelatex report.tex` twice. The cover details are defined
