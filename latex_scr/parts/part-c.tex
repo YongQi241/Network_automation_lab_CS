@@ -1,3 +1,139 @@
 \section{Kiểm tra và sao lưu}
 
-\emph{Nội dung sẽ được bổ sung khi thực hiện Phần C.}
+\subsection{Sao lưu cấu hình đang chạy}
+
+Trước mỗi lần triển khai, nhóm lưu cấu hình đang chạy để có bản đối
+chiếu nếu cần khôi phục. Script \texttt{backup.py} kết nối SSH qua
+\texttt{mgmt}, gọi \texttt{show running-config} và lấy hostname từ
+phản hồi của từng router. Script kiểm tra dòng kết thúc \texttt{end}
+và từ chối phản hồi có lỗi bắt đầu bằng \texttt{\%}.
+
+Mỗi lần chạy tạo ba tệp trong \path{scripts/backups/} với cùng dấu
+thời gian. Ba tệp mang tên \texttt{R1-\groupcode}, \texttt{R2-\groupcode}
+và \texttt{R3-\groupcode} được tạo sau khi triển khai OSPF. Các tệp có
+tiền tố \texttt{r1}, \texttt{r2}, \texttt{r3} là bản sao trước triển khai
+do script cũ tạo.
+
+\evidence[\scriptsize]{ls -lh scripts/backups/}{backup-list.txt}
+
+\subsection{Đối chiếu trạng thái mạng với inventory}
+
+Script \texttt{verify.py} thực hiện sáu phép kiểm tra trên mỗi router.
+Cả 18 phép kiểm tra đều đạt ngay lượt đầu với inventory gốc.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l c X@{}}
+\toprule
+Hạng mục & Số mục/router & Điều kiện đạt \\
+\midrule
+Hostname & 1 & Tên trong \texttt{show running-config} khớp inventory. \\
+Láng giềng & 1 & Các router có chung link phải có đúng router ID dự kiến
+và đều ở trạng thái \texttt{Full}. Cả \texttt{Full/DR} và
+\texttt{Full/Backup} đều hợp lệ. \\
+Loopback & 2 & Có tuyến \texttt{O>*} đến từng loopback \texttt{/32}
+của hai router còn lại. \\
+LAN & 2 & Có tuyến \texttt{O>*} đến từng LAN \texttt{/26}
+của hai router còn lại. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Script xác định láng giềng từ tên link chung và dùng địa chỉ loopback
+làm router ID kỳ vọng. Trong \texttt{show ip route ospf}, ký hiệu
+\texttt{O>*} cho biết tuyến OSPF đã được chọn và đưa vào bảng chuyển tiếp.
+Nếu có mục chưa đạt, script thử tối đa chín lượt, cách nhau 5 giây,
+để OSPF có thời gian hội tụ. Tám khoảng chờ cộng lại là 40 giây,
+chưa tính thời gian xác lập phiên SSH và đọc kết quả.
+
+\clearpage
+\subsection{Kiểm tra và lưu cấu hình}
+
+Với tùy chọn \texttt{--save}, script chỉ gửi \texttt{write memory} khi
+cả ba router cùng đạt trong một lượt kiểm tra. Cả ba phiên FRRouting
+đều xác nhận đã ghi cấu hình vào \path{/etc/frr/frr.conf}.
+Khi thành công, script trả mã thoát 0. Nếu kiểm tra vẫn thất bại
+sau lượt cuối, script trả mã 1 và bỏ qua bước lưu. Cấu hình đang
+chạy vẫn có hiệu lực cho tới khi được thay đổi hoặc router khởi động lại.
+
+\evidence[\scriptsize]{python -B verify.py --save}{verify-pass.txt}
+
+\clearpage
+\subsection{Phát hiện sai lệch trong inventory}
+
+Nhóm tạo bản sao \texttt{inventory-test.yaml}. Trong bản sao, nhóm
+chỉ thay trường \path{routers.r3.lan.network} từ
+\texttt{10.149.124.128/26} thành \texttt{10.149.124.192/26}.
+Trong phép thử này, nhóm giữ nguyên cấu hình trên cả ba router
+và chạy \texttt{verify.py} với bản sao.
+
+R3 vẫn quảng bá \texttt{10.149.124.128/26}. Vì vậy, R1 và R2
+không có tuyến đến tiền tố LAN3 mà bản sao yêu cầu. Trên R3,
+script kiểm tra LAN của R1 và R2 nên các mục này vẫn đạt.
+Các quan hệ láng giềng vẫn ở trạng thái \texttt{Full}.
+
+\subsubsection*{\normalfont\ttfamily python -B verify.py --inventory inventory-test.yaml}
+Nhật ký dưới đây trích lượt kiểm tra cuối cùng. Tệp
+\path{evidence/verify-fail.txt} lưu toàn bộ các lượt thử.
+
+% Keep only the last attempt, treating every log line as plain text.
+\ExplSyntaxOn
+\ior_new:N \l_lab_log_ior
+\seq_new:N \l_lab_log_seq
+\cs_new_protected:Npn \lab_last_attempt:n #1
+  {
+    \seq_clear:N \l_lab_log_seq
+    \ior_open:Nn \l_lab_log_ior {#1}
+    \ior_str_map_inline:Nn \l_lab_log_ior
+      {
+        \regex_match:nnT { \A Attempt \s } {##1}
+          { \seq_clear:N \l_lab_log_seq }
+        \seq_put_right:Nn \l_lab_log_seq {##1}
+      }
+    \ior_close:N \l_lab_log_ior
+    \par\smallskip
+    \group_begin:
+    \scriptsize\ttfamily\raggedright
+    \seq_map_inline:Nn \l_lab_log_seq { \noindent ##1 \par }
+    \group_end:
+    \smallskip
+  }
+\IfFileExists{evidence/verify-fail.txt}
+  {\lab_last_attempt:n{evidence/verify-fail.txt}}
+  {\emph{Thiếu~nhật~ký~kiểm~tra~sai~inventory.}}
+\ExplSyntaxOff
+
+Sau khi nhận \texttt{RESULT: FAIL} và mã thoát 1, nhóm xóa bản sao
+rồi chạy lại với inventory gốc. Cả 18 mục đều đạt ngay lượt đầu.
+Kết quả này cho thấy nguyên nhân nằm ở dữ liệu kỳ vọng trong bản sao.
+
+\clearpage
+\subsection{Kiểm tra kết nối đầu cuối từ H1}
+
+H1 nhận đủ ba phản hồi từ H2, với thời gian khứ hồi trung bình
+1,793\,ms và tỷ lệ mất gói 0\%. Khi truy cập SRV3 qua HTTP,
+H1 nhận được trang HTML có tiêu đề \textbf{Nhóm \groupcode}.
+
+\evidence[\scriptsize]{ping -c 3 10.149.124.74}{ping-h2.txt}
+\evidence[\scriptsize]{wget -qO- http://10.149.124.138}{wget-srv3.txt}
+\evidence[\scriptsize]{traceroute -n 10.149.124.138}{traceroute-srv3.txt}
+
+\noindent\textbf{Đường đi quan sát được.}
+H1 gửi gói đến cổng mặc định R1 (\texttt{10.149.124.1}).
+Chặng thứ hai là \texttt{10.49.24.10}, địa chỉ của R3 trên L13.
+Từ R3, gói tin tới trực tiếp SRV3 (\texttt{10.149.124.138}) trên LAN3.
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Đường từ R1 đến LAN3 & Chi phí từng chặng & Tổng chi phí OSPF \\
+\midrule
+R1 $\rightarrow$ R3 $\rightarrow$ LAN3 & $10 + 10$ & \textbf{20} \\
+R1 $\rightarrow$ R2 $\rightarrow$ R3 $\rightarrow$ LAN3 & $10 + 10 + 10$ & 30 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+R1 chọn đường qua L13 vì tổng chi phí thấp hơn. Kết quả khớp với
+tuyến \texttt{10.149.124.128/26} qua \texttt{10.49.24.10} trong bảng
+định tuyến của R1. Trong cặp \texttt{[110/20]}, 110 là khoảng cách
+quản trị của OSPF và 20 là chi phí tới LAN3.
