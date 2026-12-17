@@ -1,0 +1,8 @@
+===== D3 START =====
+Pause started: 22:13:33.100
+da3-4924-r2-1
+Pause confirmed: 22:13:33.202
+Unpause started: 22:14:28.210
+da3-4924-r2-1
+Unpause confirmed: 22:14:28.282
+===== D3 END =====

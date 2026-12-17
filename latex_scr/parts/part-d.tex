@@ -87,3 +87,117 @@ vẫn đi qua R2. Lần kiểm tra lúc \texttt{15:09:09.505} xác nhận R1 đ�
 chọn lại tuyến trực tiếp qua L13 với chi phí 20. Nhật ký lệnh, đầu ra
 traceroute, kết quả ping và lượt kiểm tra cuối được lưu trong
 \path{evidence/d1-l13.txt}.
+
+\clearpage
+\subsection{Tái triển khai R1 từ inventory và template}
+\noindent\textbf{Nhóm 4924.} Sau khi tạo lại R1, nhóm khôi phục cấu hình và
+lưu thành công trên cả ba router trong \textbf{21,141 giây}. Script kiểm tra
+đạt đủ 18 mục ở lượt thứ ba.
+
+\subsubsection*{Trạng thái trước khi khôi phục}
+Nhóm chạy lệnh dưới đây để chỉ tạo lại R1. Docker cấp lại hostname và
+địa chỉ các interface. Tệp cấu hình FRRouting nằm trong lớp ghi của
+container cũ, nên R1 mới không còn khối \texttt{router ospf} và địa chỉ
+loopback đã triển khai. R2 và R3 vẫn chạy.
+\begin{verbatim}
+docker compose up -d --force-recreate --no-deps r1
+docker compose exec -T r1 vtysh -c 'show running-config'
+\end{verbatim}
+\IfFileExists{evidence/d2-r1-before-deploy.txt}
+  {\evidence[\scriptsize]{R1-4924 / show running-config}{d2-r1-before-deploy.txt}}
+  {\begin{quote}\small\ttfamily
+  frr version 8.4.4\\
+  frr defaults traditional\\
+  hostname R1-4924\\
+  domainname localdomain\\
+  no ipv6 forwarding\\
+  service integrated-vtysh-config\\
+  !\\
+  end\end{quote}}
+
+\subsubsection*{Quá trình khôi phục}
+Sau khi sao lưu đủ ba router, nhóm bắt đầu đo ngay trước khi gọi
+\texttt{deploy.py}. Script sinh cấu hình từ inventory và mẫu Jinja2.
+Cả ba router đều trả về \texttt{[OK]}. Sau đó, nhóm chạy
+\texttt{verify.py --save} trong cùng khối lệnh Bash.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Lượt & Quan sát từ nhật ký kiểm tra \\
+\midrule
+1 & R1 chỉ thấy R3 ở trạng thái \texttt{Loading/DR}. Bốn tuyến OSPF từ xa trên R1 chưa đạt yêu cầu.\\[3pt]
+2 & Các láng giềng đều ở trạng thái \texttt{Full}. R2 và R3 chưa có đủ tuyến được chọn đến \texttt{10.149.24.1/32} và \texttt{10.149.124.0/26}.\\[3pt]
+3 & Cả 18 mục đều đạt. R1, R2 và R3 cùng xác nhận ghi cấu hình vào \path{/etc/frr/frr.conf}.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent\textbf{Trích nhật ký lần đo thành công}
+\begin{verbatim}
+Recovery started: 22:07:38
+Attempt 3/9
+RESULT: PASS
+Recovery finished: 22:07:59
+Recovery time: 21.141 seconds
+\end{verbatim}
+Khoảng đo bao gồm triển khai, kiểm tra lại và lưu cấu hình đến khi
+lệnh trả về sau \texttt{RESULT: PASS}. Thời gian tạo container và sao lưu
+trước triển khai nằm ngoài khoảng đo.
+
+\clearpage
+\subsection{Tạm dừng tiến trình điều khiển trên R2}
+Trong lần đo thứ hai, H1 ping H2 (10.149.124.74) mỗi giây. Nhóm theo dõi láng giềng OSPF trên R1 và ghi giờ trên WSL ngay trước khi tạm dừng và tiếp tục chạy container R2 (da3-4924-r2-1).
+
+\subsubsection*{Diễn biến trên R1 và H1}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Giờ trên WSL & Sự kiện quan sát được \\
+\midrule
+22:13:33.100 & Bắt đầu pause R2. Docker xác nhận lúc 22:13:33.202.\\
+22:13:33.264 & R2 vẫn ở trạng thái \texttt{Full/DR}, Dead Time còn 39,401 giây.\\
+22:14:11.482 & R1 vẫn thấy R2, Dead Time còn 1,186 giây.\\
+22:14:11.962 & H1 nhận phản hồi cuối trước gián đoạn, \texttt{seq=56}.\\
+22:14:12.770 & Mẫu đầu tiên trên R1 chỉ còn R3. R2 đã biến mất.\\
+22:14:28.210 & Bắt đầu unpause R2. Docker xác nhận lúc 22:14:28.282.\\
+22:14:38.563 & R1 thấy lại R2 (\texttt{10.149.24.2}) ở trạng thái \texttt{Full/DR}.\\
+22:14:48.994 & H1 nhận phản hồi trở lại, \texttt{seq=93}.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\noindent\textbf{Trích nhật ký ping H1 đến H2}
+{\scriptsize
+\begin{verbatim}
+[22:14:11.962] 64 bytes from 10.149.124.74: seq=56 ttl=62 time=0.375 ms
+[22:14:48.994] 64 bytes from 10.149.124.74: seq=93 ttl=62 time=0.327 ms
+\end{verbatim}
+}
+\noindent H1 thiếu các số thứ tự từ 57 đến 92, tức $93-56-1=36$ gói.
+Khoảng cách hai phản hồi là 37,032 giây, bao gồm một chu kỳ ping bình thường.
+
+% \subsubsection*{Kết quả đo của nhóm 4924}
+% \begin{center}
+% \begin{tabularx}{\linewidth}{@{}Xr@{}}
+% \toprule
+% Đại lượng & Kết quả \\
+% \midrule
+% D2: Từ lúc chạy deploy đến khi verify và lưu thành công & 21,141 giây\\
+% D3: Từ pause đến lần đầu R1 không thấy R2 & 39,670 giây\\
+% D3: Từ pause đến phản hồi ping cuối trước gián đoạn & 38,862 giây\\
+% D3: Số gói mất và thời gian gián đoạn ước tính & 36 gói / khoảng 36 giây\\
+% D3: Từ unpause đến lần đầu thấy lại R2 ở trạng thái Full & 10,353 giây\\
+% D3: Từ unpause đến phản hồi ping đầu tiên & 20,784 giây\\
+% \bottomrule
+% \end{tabularx}
+% \end{center}
+
+% \noindent\textbf{Giải thích.} Khi Docker tạm dừng FRR trên R2, tiến trình OSPF
+% ngừng gửi Hello. Linux vẫn có thể chuyển tiếp gói theo các tuyến đã cài
+% trong kernel. R1 duy trì quan hệ láng giềng đến khi Dead Timer hết hạn.
+% Sau unpause, H1 nhận phản hồi muộn hơn lúc quan sát được trạng thái
+% \texttt{Full} khoảng 10,431 giây. Cần có đường chuyển tiếp hai chiều để ping
+% thành công. Nhật ký không xác định chính xác tuyến nào phục hồi sau cùng.
+
+% \smallskip

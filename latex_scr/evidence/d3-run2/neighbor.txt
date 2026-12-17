@@ -1,0 +1,539 @@
+===== 22:13:22.109 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5m37s             30.358s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         5m37s             37.411s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:23.630 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5m38s             38.953s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         5m38s             36.005s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:25.239 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5m40s             37.556s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         5m40s             34.608s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:26.409 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5m41s             36.180s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         5m41s             33.232s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:27.790 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5m43s             34.792s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         5m43s             31.844s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:29.165 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5m44s             33.434s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         5m44s             30.485s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:30.522 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5m45s             32.115s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         5m45s             39.167s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:31.844 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5m47s             30.696s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         5m47s             37.748s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:33.264 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5m48s             39.401s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         5m48s             36.452s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:34.570 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5m49s             38.032s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         5m49s             35.083s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:35.932 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5m51s             36.738s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         5m51s             33.789s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:37.220 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5m52s             35.367s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         5m52s             32.418s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:38.587 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5m53s             34.001s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         5m53s             31.052s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:39.971 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5m55s             32.665s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         5m55s             39.716s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:41.293 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5m56s             31.394s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         5m56s             38.444s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:42.562 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5m57s             30.093s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         5m57s             37.144s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:43.871 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5m59s             28.798s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         5m59s             35.849s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:45.166 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m00s             27.499s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m00s             34.550s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:46.468 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m01s             26.207s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m01s             33.258s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:47.749 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m03s             24.899s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m03s             31.950s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:49.575 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m04s             23.631s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m04s             30.682s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:50.323 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m05s             22.373s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m05s             39.424s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:51.589 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m06s             21.085s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m06s             38.136s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:52.872 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m08s             19.809s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m08s             36.860s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:54.148 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m09s             18.522s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m09s             35.573s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:55.441 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m10s             17.236s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m10s             34.287s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:56.726 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m12s             15.916s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m12s             32.966s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:58.485 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m13s             14.615s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m13s             31.666s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:13:59.339 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m14s             13.124s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m14s             30.175s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:00.837 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m16s             11.802s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m16s             38.853s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:02.154 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m17s             10.404s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m17s             37.455s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:03.567 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m18s              9.084s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m18s             36.135s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:04.883 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m20s              7.784s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m20s             34.835s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:06.173 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m21s              6.454s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m21s             33.505s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:07.505 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m22s              5.126s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m22s             32.177s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:08.831 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m24s              3.777s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m24s             30.828s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:10.177 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m25s              2.484s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m25s             39.535s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:11.482 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6m26s              1.186s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         6m26s             38.237s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:12.770 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m28s             36.975s 10.49.24.10     eth2:10.49.24.9                      1     0     0
+
+===== 22:14:14.425 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m29s             35.691s 10.49.24.10     eth2:10.49.24.9                      1     0     0
+
+===== 22:14:15.314 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m30s             34.424s 10.49.24.10     eth2:10.49.24.9                      1     0     0
+
+===== 22:14:16.587 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m31s             33.107s 10.49.24.10     eth2:10.49.24.9                      1     0     0
+
+===== 22:14:17.902 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m33s             31.827s 10.49.24.10     eth2:10.49.24.9                      1     0     0
+
+===== 22:14:19.188 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m34s             30.548s 10.49.24.10     eth2:10.49.24.9                      1     0     0
+
+===== 22:14:20.457 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m35s             39.289s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:21.719 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m36s             38.032s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:22.976 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m38s             36.715s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:24.293 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m39s             35.446s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:25.560 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m40s             34.167s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:26.846 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m42s             32.829s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:28.181 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m43s             31.540s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:29.466 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m44s             30.201s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:30.815 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m46s             38.902s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:32.104 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m47s             37.607s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:33.411 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m48s             36.328s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:34.686 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m49s             35.040s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:35.966 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m51s             33.773s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:37.232 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.3       1 Full/DR         6m52s             32.443s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:38.563 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         0.571s            39.424s 10.49.24.2      eth1:10.49.24.1                      3     0     0
+10.149.24.3       1 Full/DR         6m53s             31.144s 10.49.24.10     eth2:10.49.24.9                      1     0     0
+
+===== 22:14:39.876 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         1.859s            38.135s 10.49.24.2      eth1:10.49.24.1                      3     0     0
+10.149.24.3       1 Full/DR         6m55s             39.855s 10.49.24.10     eth2:10.49.24.9                      1     0     0
+
+===== 22:14:41.159 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         3.157s            36.837s 10.49.24.2      eth1:10.49.24.1                      3     0     0
+10.149.24.3       1 Full/DR         6m56s             38.558s 10.49.24.10     eth2:10.49.24.9                      1     0     0
+
+===== 22:14:42.448 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         4.442s            35.553s 10.49.24.2      eth1:10.49.24.1                      3     0     0
+10.149.24.3       1 Full/DR         6m57s             37.273s 10.49.24.10     eth2:10.49.24.9                      1     0     0
+
+===== 22:14:43.739 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         5.712s            34.282s 10.49.24.2      eth1:10.49.24.1                      2     0     0
+10.149.24.3       1 Full/DR         6m58s             36.002s 10.49.24.10     eth2:10.49.24.9                      1     0     0
+
+===== 22:14:45.656 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         6.993s            33.001s 10.49.24.2      eth1:10.49.24.1                      1     0     0
+10.149.24.3       1 Full/DR         7m00s             34.721s 10.49.24.10     eth2:10.49.24.9                      1     0     0
+
+===== 22:14:46.284 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         8.253s            31.741s 10.49.24.2      eth1:10.49.24.1                      1     0     0
+10.149.24.3       1 Full/DR         7m01s             33.461s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:47.553 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         9.561s            30.434s 10.49.24.2      eth1:10.49.24.1                      1     0     0
+10.149.24.3       1 Full/DR         7m02s             32.154s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:48.860 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         10.900s           39.093s 10.49.24.2      eth1:10.49.24.1                      2     0     0
+10.149.24.3       1 Full/DR         7m04s             30.814s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:50.204 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         12.200s           37.793s 10.49.24.2      eth1:10.49.24.1                      1     0     0
+10.149.24.3       1 Full/DR         7m05s             39.514s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:51.500 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         13.495s           36.498s 10.49.24.2      eth1:10.49.24.1                      1     0     0
+10.149.24.3       1 Full/DR         7m06s             38.219s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:52.787 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         14.756s           35.238s 10.49.24.2      eth1:10.49.24.1                      1     0     0
+10.149.24.3       1 Full/DR         7m08s             36.959s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:54.556 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         16.028s           33.965s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m09s             35.686s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:55.330 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         17.336s           32.658s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m10s             34.379s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:56.636 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         18.636s           31.358s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m11s             33.079s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:57.939 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         19.963s           30.031s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m13s             31.752s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:14:59.265 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         21.293s           38.701s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m14s             30.422s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:00.586 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         22.570s           37.424s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m15s             39.145s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:01.866 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         23.856s           36.138s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m17s             37.859s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:03.156 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         25.157s           34.837s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m18s             36.558s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:04.449 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         26.417s           33.577s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m19s             35.298s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:05.716 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         27.689s           32.305s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m20s             34.026s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:06.987 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         28.963s           31.031s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m22s             32.752s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:08.263 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         30.248s           39.747s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m23s             31.466s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:09.546 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         31.513s           38.482s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m24s             30.202s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:10.805 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         32.779s           37.216s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m26s             38.935s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:12.717 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         34.062s           35.933s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m27s             37.652s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:13.358 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         35.351s           34.644s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m28s             36.364s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:14.644 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         36.607s           33.388s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m29s             35.108s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:15.900 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         37.907s           32.088s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m31s             33.807s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:17.204 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         39.170s           30.825s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m32s             32.545s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:18.461 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         40.450s           39.545s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m33s             31.265s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:19.752 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         41.728s           38.266s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m35s             39.986s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:21.225 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         43.016s           36.978s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m36s             38.698s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:22.309 =====
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.149.24.2       1 Full/DR         44.323s           35.671s 10.49.24.2      eth1:10.49.24.1                      0     0     0
+10.149.24.3       1 Full/DR         7m37s             37.391s 10.49.24.10     eth2:10.49.24.9                      0     0     0
+
+===== 22:15:23.618 =====
