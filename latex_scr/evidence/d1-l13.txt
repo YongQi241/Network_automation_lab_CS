@@ -1,0 +1,108 @@
+D1 — L13 link failure | Group 4924 | 2026-12-17 (UTC+07:00)
+Selected command output and measurement notes from the fully recorded run.
+
+BASELINE
+After backing up and applying the Part B template, verify.py reported RESULT: PASS.
+R1-4924 saw 10.149.24.2 and 10.149.24.3 in Full/DR state.
+R1 route to 10.149.124.128/26: OSPF metric 20 via 10.49.24.10 (R3).
+
+$ docker exec da3-4924-h1-1 traceroute -n -m 6 -q 1 -w 2 10.149.124.138
+traceroute to 10.149.124.138 (10.149.124.138), 6 hops max, 46 byte packets
+ 1  10.149.124.1  0.046 ms
+ 2  10.49.24.10  0.004 ms
+ 3  10.149.124.138  0.003 ms
+
+FAULT
+$ docker network disconnect da3-4924_l13 da3-4924-r1-1
+Host timestamp immediately before command: 2026-12-17T15:06:59.206+07:00
+Disconnect returned at +0.232 s.
+First R1 neighbor poll without R3 at +0.380 s. R2 remained Full/DR.
+First R1 route poll using R2 at +0.529 s.
+
+$ docker exec da3-4924-r1-1 vtysh -c 'show ip route 10.149.124.128/26'
+Routing entry for 10.149.124.128/26
+  Known via "ospf", distance 110, metric 30, best
+  Last update 00:00:00 ago
+  * 10.49.24.2, via eth1, weight 1
+
+$ docker exec da3-4924-r3-1 vtysh -c 'show ip route 10.149.124.0/26'
+Routing entry for 10.149.124.0/26
+  Known via "ospf", distance 110, metric 30, best
+  Last update 00:00:00 ago
+  * 10.49.24.17, via eth1, weight 1
+
+$ docker exec da3-4924-h1-1 traceroute -n -m 6 -q 1 -w 2 10.149.124.138
+traceroute to 10.149.124.138 (10.149.124.138), 6 hops max, 46 byte packets
+ 1  10.149.124.1  0.004 ms
+ 2  10.49.24.2  0.004 ms
+ 3  10.49.24.18  0.004 ms
+ 4  10.149.124.138  0.005 ms
+HTTP request from H1 succeeded. Page title: Nhóm 4924 · CSC11004
+
+$ docker compose exec -T netauto python -B verify.py
+Attempts 1–5: 17 PASS, 1 FAIL (R1 neighbor check).
+Attempts 6–9: 16 PASS, 2 FAIL (R1 and R3 neighbor checks).
+
+Attempt 9/9
+[PASS] r1 hostname R1-4924, expected R1-4924
+[FAIL] r1 expected Full ['10.149.24.2', '10.149.24.3'], observed [('10.149.24.2', 'Full/DR')]
+[PASS] r1 OSPF r2 loopback 10.149.24.2/32
+[PASS] r1 OSPF r2 LAN 10.149.124.64/26
+[PASS] r1 OSPF r3 loopback 10.149.24.3/32
+[PASS] r1 OSPF r3 LAN 10.149.124.128/26
+[PASS] r2 hostname R2-4924, expected R2-4924
+[PASS] r2 expected Full ['10.149.24.1', '10.149.24.3'], observed [('10.149.24.1', 'Full/Backup'), ('10.149.24.3', 'Full/DR')]
+[PASS] r2 OSPF r1 loopback 10.149.24.1/32
+[PASS] r2 OSPF r1 LAN 10.149.124.0/26
+[PASS] r2 OSPF r3 loopback 10.149.24.3/32
+[PASS] r2 OSPF r3 LAN 10.149.124.128/26
+[PASS] r3 hostname R3-4924, expected R3-4924
+[FAIL] r3 expected Full ['10.149.24.1', '10.149.24.2'], observed [('10.149.24.2', 'Full/Backup')]
+[PASS] r3 OSPF r1 loopback 10.149.24.1/32
+[PASS] r3 OSPF r1 LAN 10.149.124.0/26
+[PASS] r3 OSPF r2 loopback 10.149.24.2/32
+[PASS] r3 OSPF r2 LAN 10.149.124.64/26
+RESULT: FAIL
+Exit code: 1
+
+RECOVERY
+The initial trial's direct reconnect failed because R1 had an OSPF route to
+10.49.24.8/29 through 10.49.24.2. This interrupted collection of that trial's
+ping summary. The measured repeat used the temporary withdrawal below.
+
+Recovery start: 2026-12-17T15:07:57.902+07:00
+$ docker exec da3-4924-r3-1 vtysh -c 'configure terminal' -c 'router ospf' -c 'no network 10.49.24.8/29 area 0' -c 'end'
+Conflicting R1 route withdrew at +0.325 s.
+$ docker network connect --ip 10.49.24.9 da3-4924_l13 da3-4924-r1-1
+R1 rejoined L13 at +0.445 s.
+$ docker exec da3-4924-r3-1 vtysh -c 'configure terminal' -c 'router ospf' -c 'network 10.49.24.8/29 area 0' -c 'end'
+R3 L13 advertisement restored at +0.598 s.
+$ docker compose exec -T netauto python -B verify.py
+Attempt 7/9: 18 PASS, 0 FAIL
+RESULT: PASS
+Exit code: 0
+Recovery start to verification exit: 44.408 s.
+At 15:08:42.501, H1's traceroute still used R2 and HTTP succeeded.
+
+CONTINUOUS PING
+$ docker exec da3-4924-h1-1 ping -n -i 1 -w 160 10.149.124.138
+Fragment around the disconnect:
+ -1.026 s  64 bytes from 10.149.124.138: seq=3 ttl=62 time=0.108 ms
+ -0.023 s  64 bytes from 10.149.124.138: seq=4 ttl=62 time=0.357 ms
+ +0.975 s  64 bytes from 10.149.124.138: seq=5 ttl=61 time=0.240 ms
+ +1.975 s  64 bytes from 10.149.124.138: seq=6 ttl=61 time=0.100 ms
+
+--- 10.149.124.138 ping statistics ---
+108 packets transmitted, 108 packets received, 0% packet loss
+round-trip min/avg/max = 0.093/0.191/0.620 ms
+Exit code: 0
+Received sequence range: 0–107. Missing sequences: none.
+
+FINAL PATH CHECK
+2026-12-17T15:09:09.5049025+07:00
+R1 route to 10.149.124.128/26: OSPF metric 20 via 10.49.24.10 (R3).
+$ docker exec da3-4924-h1-1 traceroute -n -m 6 -q 1 -w 2 10.149.124.138
+traceroute to 10.149.124.138 (10.149.124.138), 6 hops max, 46 byte packets
+ 1  10.149.124.1  0.006 ms
+ 2  10.49.24.10  0.004 ms
+ 3  10.149.124.138  0.003 ms

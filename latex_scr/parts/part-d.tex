@@ -1,3 +1,89 @@
+\clearpage
 \section{Sự cố và khôi phục}
 
-\emph{Nội dung và số liệu đo sẽ được bổ sung khi thực hiện Phần D.}
+\subsection{Đứt liên kết L13}
+
+Trong thử nghiệm D1, nhóm gây đứt liên kết trực tiếp giữa R1 và R3
+trong khi H1 ping SRV3 (\texttt{10.149.124.138}) mỗi giây. Trước khi
+đo, nhóm sao lưu cấu hình, triển khai cấu hình OSPF của Phần B và xác
+nhận \texttt{verify.py} đạt cả 18 mục. Nhóm ghi mốc
+\texttt{15:06:59.206} ngày 17/12/2026 (UTC+7) trên laptop ngay trước
+khi ngắt đầu L13 của R1.
+
+\begin{Verbatim}[fontsize=\small]
+docker network disconnect da3-4924_l13 da3-4924-r1-1
+\end{Verbatim}
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả đo của thử nghiệm D1}
+\begin{tabularx}{\linewidth}{@{}p{0.34\linewidth}X@{}}
+\toprule
+Đại lượng & Kết quả quan sát \\
+\midrule
+Thời gian phát hiện trên R1 & 0,380\,s từ lúc gọi lệnh ngắt đến lần đọc đầu tiên
+của \texttt{show ip ospf neighbor} trên R1 mà R3 đã biến mất. \\
+Thời gian thấy tuyến dự phòng & 0,529\,s từ lúc gọi lệnh ngắt đến lần đọc đầu tiên
+thấy R1 đi tới LAN3 qua R2. \\
+Mất kết nối H1--SRV3 & 0/108 gói mất (0\%). H1 nhận đủ các số thứ tự
+\texttt{icmp\_seq} từ 0 đến 107 với chu kỳ gửi 1\,s. \\
+Thời gian khôi phục bằng tự động hóa & 44,408\,s từ lệnh đầu tiên của quy trình
+khôi phục đến khi \texttt{verify.py} trả \texttt{RESULT: PASS} ở lượt 7/9. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Đường đi trước và sau khi ngắt L13.}
+R1 mất giao diện L13 và loại láng giềng R3 khỏi bảng OSPF. Tuyến tới
+LAN3 \texttt{10.149.124.128/26} đổi chặng kế tiếp từ R3
+(\texttt{10.49.24.10}, chi phí 20) sang R2
+(\texttt{10.49.24.2}, chi phí 30). Chiều về từ R3 tới LAN1 cũng
+đi qua R2 (\texttt{10.49.24.17}). L12 và L23 tạo thành đường dự phòng
+hai chiều, nên H1 vẫn tải được trang web \textbf{Nhóm \groupcode} từ SRV3.
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Trạng thái & Các chặng từ H1 đến SRV3 trong \texttt{traceroute} \\
+\midrule
+Trước sự cố & \texttt{10.149.124.1} $\to$ \texttt{10.49.24.10}
+$\to$ \texttt{10.149.124.138} \\
+L13 bị ngắt & \texttt{10.149.124.1} $\to$ \texttt{10.49.24.2}
+$\to$ \texttt{10.49.24.18} $\to$ \texttt{10.149.124.138} \\
+Sau khôi phục đường trực tiếp & \texttt{10.149.124.1} $\to$ \texttt{10.49.24.10}
+$\to$ \texttt{10.149.124.138} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Kết quả kiểm tra khi L13 bị ngắt.}
+R1 thiếu láng giềng R3 (\texttt{10.149.24.3}) ngay từ lượt đầu. Giao
+diện L13 ở R3 vẫn hoạt động, nên R3 còn giữ mục láng giềng R1 đến
+khi bộ đếm \emph{Dead} hết hạn. Từ lượt 6, R3 cũng báo thiếu R1
+(\texttt{10.149.24.1}). Lượt cuối có 16 mục đạt và hai mục không đạt,
+đều là kiểm tra láng giềng trực tiếp. Các tuyến đến loopback và LAN
+đều đạt nhờ đường dự phòng. Script in \texttt{RESULT: FAIL} và trả
+mã thoát 1.
+
+\begin{Verbatim}[fontsize=\scriptsize]
+Attempt 9/9
+[FAIL] r1 expected Full ['10.149.24.2', '10.149.24.3'], observed [('10.149.24.2', 'Full/DR')]
+[FAIL] r3 expected Full ['10.149.24.1', '10.149.24.2'], observed [('10.149.24.2', 'Full/Backup')]
+RESULT: FAIL
+\end{Verbatim}
+
+\paragraph{Khôi phục L13.}
+Ở lần thử đầu, Docker từ chối gắn lại địa chỉ \texttt{10.49.24.9/29}
+vì R1 đã học tuyến OSPF tới mạng L13 \texttt{10.49.24.8/29} qua R2.
+Lần thử này kết thúc trước khi thu được thống kê ping đầy đủ. Số liệu
+trong bảng lấy từ lần đo lại. Nhóm bắt đầu khôi phục lúc
+\texttt{15:07:57.902} bằng cách tạm rút quảng bá mạng L13 trên R3,
+chờ tuyến xung đột biến mất ở R1, gắn lại R1 vào L13 với địa chỉ cũ,
+rồi bật lại quảng bá trên R3.
+
+Sau 44,408\,s, cả 18 mục kiểm tra đều đạt. Ngay sau đó, traceroute
+vẫn đi qua R2. Lần kiểm tra lúc \texttt{15:09:09.505} xác nhận R1 đã
+chọn lại tuyến trực tiếp qua L13 với chi phí 20. Nhật ký lệnh, đầu ra
+traceroute, kết quả ping và lượt kiểm tra cuối được lưu trong
+\path{evidence/d1-l13.txt}.
