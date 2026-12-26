@@ -13,12 +13,6 @@
 \newcommand{\groupcode}{4924}
 \newcommand{\groupx}{49}
 \newcommand{\groupy}{24}
-\newcommand{\memberonename}{\dotfill}
-\newcommand{\memberoneid}{\dotfill}
-\newcommand{\membertwoname}{\dotfill}
-\newcommand{\membertwoid}{\dotfill}
-\newcommand{\memberthreename}{\dotfill}
-\newcommand{\memberthreeid}{\dotfill}
 
 \renewcommand{\thesection}{\Alph{section}}
 \newcommand{\evidence}[3][\footnotesize]{%
@@ -32,15 +26,17 @@
 
 \begin{document}
 \begin{titlepage}
-  \vspace*{3cm}
+  \vspace*{2.5cm}
   \centering
   {\large \textbf{TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN}}\\[0.25em]
   {\large \textbf{KHOA CÔNG NGHỆ THÔNG TIN}}\\[1.2cm]
   \rule{0.8\textwidth}{0.8pt}\\[0.4cm]
-  {\Huge\bfseries BÁO CÁO ĐỒ ÁN}\\[0.4cm]
-  {\LARGE\bfseries INTERNET ROUTING}\\[0.25cm]
+  {\Huge\bfseries BÁO CÁO ĐỒ ÁN 3}\\[0.4cm]
+  {\LARGE\bfseries TỰ ĐỘNG HÓA MẠNG TRÊN NỀN CONTAINER}\\[0.25cm]
   {\Large Học phần CSC11004}\\[0.4cm]
-  \rule{0.8\textwidth}{0.8pt}\\[1.4cm]
+  \rule{0.8\textwidth}{0.8pt}\\[1.0cm]
+
+  {\large \textbf{Mã nhóm:} \(K = \groupcode\) \quad (\(X = \groupx,\; Y = \groupy\))}\\[0.8cm]
 
   \vfill
   \begin{tabular}{cll}
@@ -53,7 +49,7 @@
   \end{tabular}
 
   \vfill
-  {\large TP. Hồ Chí Minh, tháng 11 năm 2026}
+  {\large TP. Hồ Chí Minh, tháng 12 năm 2026}
 \end{titlepage}
 
 \pagenumbering{roman}
@@ -66,7 +62,37 @@
 \input{parts/part-a}
 \clearpage
 \input{parts/part-b}
+\clearpage
 \input{parts/part-c}
 \input{parts/part-d}
+
+\clearpage
+\section*{Phân công công việc và tỷ lệ đóng góp}
+\addcontentsline{toc}{section}{Phân công công việc và tỷ lệ đóng góp}
+
+\begin{table}[htbp]
+\centering
+\caption{Bảng phân công công việc và tỷ lệ đóng góp của nhóm \groupcode}
+\begin{tabularx}{\linewidth}{@{}c l l X r@{}}
+  \toprule
+  \textbf{STT} & \textbf{Họ và tên} & \textbf{MSSV} & \textbf{Công việc phụ trách} & \textbf{Đóng góp} \\
+  \midrule
+  1 & Đỗ Vĩnh Kỳ & 24127434 &
+    Phần A (dựng mô hình container, mạng và định tuyến ban đầu);
+    Phần B (inventory, template Jinja2 và \texttt{deploy.py});
+    Phần D1 (thử nghiệm đứt liên kết L13 và bằng chứng);
+    viết báo cáo Phần A, B, D1 và \texttt{README.md}. & 50\% \\[4pt]
+  2 & Trần Thiên Phú & 24127490 &
+    Phần C (\texttt{backup.py}, \texttt{verify.py}, ca sai inventory và kiểm tra đầu--cuối từ H1);
+    Phần D2 (tái triển khai R1) và Phần D3 (tạm dừng control plane R2);
+    so sánh D1--D3, tổng hợp kết quả và hoàn thiện báo cáo PDF. & 50\% \\
+  \midrule
+  \multicolumn{4}{r}{\textbf{Tổng cộng}} & \textbf{100\%} \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\medskip
+\noindent\textbf{Xác nhận của nhóm:} Cả hai thành viên đã cùng kiểm tra lại toàn bộ mã nguồn, kết quả đo và báo cáo, thống nhất tỷ lệ đóng góp nêu trên và hiểu rõ toàn bộ nội dung của đồ án.
 
 \end{document}

@@ -62,7 +62,7 @@ Continue to deployment after the backup succeeds.
 
 ```sh
 docker compose exec -T netauto python -B deploy.py --dry-run
-docker compose exec -T netauto python -B a2_backup.py
+docker compose exec -T netauto python -B backup.py
 docker compose exec -T netauto python -B deploy.py
 ```
 

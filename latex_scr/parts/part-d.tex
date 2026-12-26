@@ -177,27 +177,97 @@ Giờ trên WSL & Sự kiện quan sát được \\
 \noindent H1 thiếu các số thứ tự từ 57 đến 92, tức $93-56-1=36$ gói.
 Khoảng cách hai phản hồi là 37,032 giây, bao gồm một chu kỳ ping bình thường.
 
-% \subsubsection*{Kết quả đo của nhóm 4924}
-% \begin{center}
-% \begin{tabularx}{\linewidth}{@{}Xr@{}}
-% \toprule
-% Đại lượng & Kết quả \\
-% \midrule
-% D2: Từ lúc chạy deploy đến khi verify và lưu thành công & 21,141 giây\\
-% D3: Từ pause đến lần đầu R1 không thấy R2 & 39,670 giây\\
-% D3: Từ pause đến phản hồi ping cuối trước gián đoạn & 38,862 giây\\
-% D3: Số gói mất và thời gian gián đoạn ước tính & 36 gói / khoảng 36 giây\\
-% D3: Từ unpause đến lần đầu thấy lại R2 ở trạng thái Full & 10,353 giây\\
-% D3: Từ unpause đến phản hồi ping đầu tiên & 20,784 giây\\
-% \bottomrule
-% \end{tabularx}
-% \end{center}
+\subsubsection*{Các đại lượng quan sát trong D3}
+\begin{itemize}
+  \item \textbf{Thời gian phát hiện trên R1:} \textbf{39,670\,s} (từ lúc bắt đầu
+    pause lúc \texttt{22:13:33.100} đến mẫu đầu tiên không còn R2 lúc
+    \texttt{22:14:12.770}), phù hợp với bộ đếm \emph{Dead Interval} mặc định
+    40\,s của OSPF.
+  \item \textbf{Ping H1 $\to$ H2 sau khi pause:} tiếp tục thông thêm
+    \textbf{38,862\,s} (phản hồi cuối \texttt{seq=56} lúc
+    \texttt{22:14:11.962}), sau đó mất \textbf{36 gói} (\texttt{seq=57} đến
+    \texttt{92}, tương đương khoảng \textbf{36\,s} mất kết nối).
+  \item \textbf{Khôi phục sau khi unpause:} R1 thấy lại R2 đạt trạng thái
+    \texttt{Full/DR} sau \textbf{10,353\,s} (\texttt{22:14:38.563}), và H1 nhận
+    phản hồi ping đầu tiên (\texttt{seq=93}) sau \textbf{20,784\,s}
+    (\texttt{22:14:48.994}). Sau khi ổn định, \texttt{verify.py} đạt cả 18 mục
+    với \texttt{RESULT: PASS} (lưu trong \path{evidence/d3-run2/verify-after.txt}).
+\end{itemize}
 
-% \noindent\textbf{Giải thích.} Khi Docker tạm dừng FRR trên R2, tiến trình OSPF
-% ngừng gửi Hello. Linux vẫn có thể chuyển tiếp gói theo các tuyến đã cài
-% trong kernel. R1 duy trì quan hệ láng giềng đến khi Dead Timer hết hạn.
-% Sau unpause, H1 nhận phản hồi muộn hơn lúc quan sát được trạng thái
-% \texttt{Full} khoảng 10,431 giây. Cần có đường chuyển tiếp hai chiều để ping
-% thành công. Nhật ký không xác định chính xác tuyến nào phục hồi sau cùng.
+\paragraph{Giải thích vì sao R2 vẫn chuyển tiếp gói tin khi FRR đã dừng.}
+Lệnh \texttt{docker pause} dùng cơ chế \emph{cgroup freezer} để đóng băng toàn bộ
+tiến trình không gian người dùng (\emph{user space}) bên trong container R2, bao
+gồm các tiến trình \emph{control plane} của FRRouting (\texttt{ospfd},
+\texttt{zebra}). Vì vậy, R2 ngừng gửi gói tin OSPF Hello và không thể xử lý cập
+nhật định tuyến. Tuy nhiên, quá trình chuyển tiếp gói tin IPv4 (\emph{data plane})
+được thực hiện trực tiếp trong nhân Linux (\emph{kernel space}) dựa trên bảng
+chuyển tiếp FIB đã cài sẵn trước đó và không bị đóng băng bởi \texttt{docker pause}.
+Do đó, R2 vẫn tiếp tục chuyển tiếp gói tin giữa H1 và H2 trong suốt gần 39 giây,
+cho đến khi bộ đếm \emph{Dead Timer} (40\,s) trên R1 và R3 hết hạn khiến các
+router láng giềng loại bỏ R2 và rút tuyến tới LAN2 khỏi bảng định tuyến. Sau khi
+\texttt{docker unpause}, FRR hoạt động trở lại, thiết lập lại quan hệ láng giềng
+\texttt{Full} sau 10,353\,s và hoàn tất trao đổi LSA, tính lại SPF cũng như cài
+đặt tuyến hai chiều để ping thông lại sau 20,784\,s.
 
-% \smallskip
+\clearpage
+\subsection{So sánh cơ chế phát hiện giữa D1 và D3}
+
+\begin{table}[htbp]
+\centering
+\caption{So sánh cơ chế phát hiện và số liệu giữa D1 và D3}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{0.24\linewidth} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+\toprule
+Tiêu chí & D1 (Đứt liên kết L13) & D3 (Tạm dừng control plane R2) \\
+\midrule
+Bản chất sự cố &
+  \texttt{docker network disconnect} gỡ giao diện L13 khỏi R1 (mất liên kết ở tầng giao diện). &
+  \texttt{docker pause} đóng băng tiến trình FRR trên R2; các giao diện mạng vẫn ở trạng thái UP. \\[4pt]
+Cơ chế phát hiện trên R1 &
+  Sự kiện \emph{link-down} tức thời từ nhân Linux (Netlink) báo cho FRR xóa láng giềng R3 ngay lập tức. &
+  Không có sự kiện \emph{link-down}; R1 phải chờ hết bộ đếm \emph{OSPF Dead Timer} (mặc định 40\,s, bằng 4 lần \emph{Hello Interval} 10\,s). \\[4pt]
+Thời gian phát hiện trên R1 &
+  \textbf{0,380\,s} &
+  \textbf{39,670\,s} \\[4pt]
+Thời gian mất kết nối &
+  \textbf{0 gói mất} (0/108 gói; lưu lượng chuyển sang đường dự phòng R1--R2--R3 trong 0,529\,s). &
+  \textbf{36 gói mất} ($\approx 36$\,s; còn thông 38,862\,s sau pause nhờ kernel data plane, rồi mất kết nối khi R1/R3 hết Dead Timer). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Nguyên nhân chênh lệch.}
+Sự khác biệt hơn 100 lần về thời gian phát hiện (0,380\,s so với 39,670\,s) bắt
+nguồn từ tầng xảy ra sự cố. Trong D1, giao diện L13 bị gỡ trực tiếp khỏi R1 nên
+nhân Linux phát tín hiệu mất liên kết ngay lập tức cho \texttt{zebra}/\texttt{ospfd};
+cùng với việc tồn tại đường dự phòng qua R2, lưu lượng H1--SRV3 chuyển hướng
+nhanh hơn chu kỳ ping 1\,s nên không mất gói nào. Ngược lại, trong D3, các liên kết
+L12 và L23 vẫn duy trì trạng thái UP nên R1 không nhận được tín hiệu hạ tầng nào
+và buộc phải dựa vào cơ chế phát hiện láng giềng theo chu kỳ của OSPF (\emph{Dead Timer}
+40\,s). Đồng thời, vì LAN2 chỉ nối duy nhất vào R2 (không có router dự phòng cho H2),
+ngay khi R1 rút tuyến tới LAN2 lúc hết Dead Timer thì lưu lượng H1--H2 bị gián đoạn
+cho tới sau khi R2 được unpause và OSPF hội tụ trở lại.
+
+\subsection{Tổng hợp kết quả đo Phần D}
+
+\begin{table}[htbp]
+\centering
+\caption{Bảng tổng hợp các đại lượng đo được trong Phần D (Nhóm \groupcode)}
+\begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}p{0.18\linewidth} >{\raggedright\arraybackslash}p{0.22\linewidth} >{\raggedright\arraybackslash}p{0.28\linewidth} >{\raggedright\arraybackslash}X @{}}
+\toprule
+Thử nghiệm & Thời gian phát hiện (R1) & Thời gian mất kết nối (gói ping mất) & Thời gian khôi phục \\
+\midrule
+D1: Đứt link L13 &
+  0,380\,s &
+  0 gói (0/108 gói mất; chuyển tuyến dự phòng sau 0,529\,s) &
+  44,408\,s bằng quy trình tự động hóa đến \texttt{RESULT: PASS} (lượt 7/9) \\[6pt]
+D2: Tái triển khai R1 &
+  Không áp dụng (xác nhận ngay bằng \texttt{show running-config}) &
+  Không đo ping liên tục (tập trung tái cấu hình R1) &
+  21,141\,s từ lúc chạy \texttt{deploy.py} đến khi \texttt{verify.py --save} trả \texttt{RESULT: PASS} (lượt 3/9) \\[6pt]
+D3: Treo control plane R2 &
+  39,670\,s (hết OSPF Dead Timer) &
+  36 gói ($\approx 36$\,s; còn thông 38,862\,s sau khi pause) &
+  Sau unpause: R1 thấy lại R2 \texttt{Full} sau 10,353\,s; ping H1--H2 thông lại sau 20,784\,s \\
+\bottomrule
+\end{tabularx}
+\end{table}
